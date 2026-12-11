@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRIDGE WORLD — Global Bridges Encyclopedia & Engineering Atlas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bridge: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        copper: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        },
+                        night: {
+                            800: '#111827',
+                            900: '#0b1120',
+                            950: '#050811',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(14, 165, 233, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(14, 165, 233, 0.7);
+        }
+        .glass-header {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .bridge-card-img {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bridge-card:hover .bridge-card-img {
+            transform: scale(1.06);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-night-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-bridge-500 selection:text-white">
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 glass-header bg-white/85 dark:bg-night-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetAllBridgeFilters(); return false;" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-bridge-500 via-sky-600 to-indigo-700 flex items-center justify-center text-white shadow-lg shadow-bridge-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bridge text-lg sm:text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg sm:text-2xl tracking-tight bg-gradient-to-r from-slate-900 via-bridge-600 to-indigo-700 dark:from-white dark:via-bridge-400 dark:to-sky-200 bg-clip-text text-transparent">BRIDGE WORLD</span>
+                        <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 font-semibold -mt-0.5" data-bw-i18n="tagline">Jahon Ko'priklari Atlasi</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Quick Search -->
+                <div class="hidden lg:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-bridge-600 dark:text-bridge-400 text-sm"></i>
+                        <input type="text" id="desktopBridgeSearch" oninput="syncBridgeSearch(this.value)" placeholder="Golden Gate, Millau, Tower, Rialto..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-night-800 border border-slate-200 dark:border-slate-700/80 text-sm focus:outline-none focus:ring-2 focus:ring-bridge-500 transition-all">
+                    </div>
+                </div>
+
+                <!-- Right Controls: Quiz, Compare, 3-Language Switcher, Day/Night -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <!-- Engineering Quiz Button -->
+                    <button onclick="openBridgeQuiz()" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs font-bold transition-all" title="Bridge Master Quiz">
+                        <i class="fa-solid fa-graduation-cap text-amber-600 dark:text-amber-400"></i>
+                        <span class="hidden md:inline" data-bw-i18n="quizNav">Viktorina</span>
+                    </button>
+
+                    <!-- Compare Button -->
+                    <button onclick="openBridgeCompare()" class="relative flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-800 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-all">
+                        <i class="fa-solid fa-code-compare text-bridge-600 dark:text-bridge-400"></i>
+                        <span class="hidden sm:inline" data-bw-i18n="compareNav">Taqqoslash</span>
+                        <span id="bridgeCompareBadge" class="px-1.5 py-0.5 rounded-md bg-bridge-600 text-white text-[11px] font-mono font-bold">0/3</span>
+                    </button>
+
+                    <!-- 3-Language Switcher (OZB / RUS / ENG) -->
+                    <div class="flex items-center bg-slate-100 dark:bg-night-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                        <button onclick="setBridgeLang('uz')" id="bw-lang-uz" class="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-bridge-600 text-white shadow-sm">OZB</button>
+                        <button onclick="setBridgeLang('ru')" id="bw-lang-ru" class="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">RUS</button>
+                        <button onclick="setBridgeLang('en')" id="bw-lang-en" class="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">ENG</button>
+                    </div>
+
+                    <!-- Day / Night Toggle (Kun / Tun) -->
+                    <button onclick="toggleBridgeTheme()" id="bwThemeBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 dark:bg-sky-500/15 dark:hover:bg-sky-500/25 text-amber-700 dark:text-sky-300 border border-amber-500/30 dark:border-sky-500/30 text-xs font-bold transition-all" aria-label="Toggle Day/Night Mode">
+                        <i id="bwThemeIcon" class="fa-solid fa-moon text-sm"></i>
+                        <span id="bwThemeLabel" class="hidden lg:inline">Tun</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION WITH REAL BRIDGE PHOTOGRAPHY -->
+    <section class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
+        <div class="absolute inset-0 z-0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwXjYtLKcX3C5lr51PqOdA4EDiH6YA8c4xFtH7n1RGcQ&s=10" alt="Golden Gate Bridge" onerror="handleBridgeImageError(this, 'Golden Gate')" class="w-full h-full object-cover object-center opacity-20 dark:opacity-25">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/95 to-slate-50/65 dark:from-night-950 dark:via-night-950/90 dark:to-night-950/55"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bridge-600/10 dark:bg-bridge-500/15 border border-bridge-600/25 dark:border-bridge-400/25 text-bridge-700 dark:text-bridge-300 text-xs font-bold tracking-wide uppercase">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                        <span data-bw-i18n="heroBadge">MUHANDISLIK VA TARIXIY KO'PRIKLAR ENSIKLOPEDIYASI</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-slate-900 dark:text-white" data-bw-i18n="heroTitle">
+                        Qirg'oqlarni va davrlarni bog'lovchi <span class="text-bridge-600 dark:text-bridge-400">buyuk ko'priklar</span> dunyosi
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed" data-bw-i18n="heroDesc">
+                        Osma ko'priklar, vantli viaduklar, qadimgi Rim akveduklari va tarixiy tosh ko'priklarning aniq muhandislik o'lchamlari, tarixi, haqiqiy suratlari va o'zaro taqqoslash tizimi.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#bridgesCatalog" class="px-6 py-3.5 rounded-xl bg-bridge-600 hover:bg-bridge-700 text-white font-bold text-sm shadow-lg shadow-bridge-600/30 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-bridge-water"></i>
+                            <span data-bw-i18n="exploreCatalogBtn">Ko'priklarni ko'rish</span>
+                        </a>
+                        <button onclick="openBridgeQuiz()" class="px-5 py-3.5 rounded-xl bg-white dark:bg-night-800 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-amber-500"></i>
+                            <span data-bw-i18n="quizHeroBtn">Muhandislik viktorinasi</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats Banner -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-slate-200/80 dark:border-slate-800">
+                        <div class="p-3 rounded-2xl bg-white/80 dark:bg-night-900/80 border border-slate-200/70 dark:border-slate-800">
+                            <div class="font-mono font-bold text-xl sm:text-2xl text-slate-900 dark:text-white" id="statTotalBridges">16</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold" data-bw-i18n="statCataloged">Katalogdagi ko'priklar</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/80 dark:bg-night-900/80 border border-slate-200/70 dark:border-slate-800">
+                            <div class="font-mono font-bold text-xl sm:text-2xl text-bridge-600 dark:text-bridge-400" id="statMaxSpan">1,991m</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold" data-bw-i18n="statLongestSpan">Eng uzun oraliq</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/80 dark:bg-night-900/80 border border-slate-200/70 dark:border-slate-800">
+                            <div class="font-mono font-bold text-xl sm:text-2xl text-amber-600 dark:text-amber-400">~19 BCE</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold" data-bw-i18n="statOldest">Eng qadimgi obida</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/80 dark:bg-night-900/80 border border-slate-200/70 dark:border-slate-800">
+                            <div class="font-mono font-bold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400">OZB/RU/EN</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold" data-bw-i18n="statLangs">3 tilda to'liq matn</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Spotlight Bridge Card -->
+                <div class="lg:col-span-5">
+                    <div onclick="openBridgeModal('akashi-kaikyo')" class="cursor-pointer group rounded-3xl overflow-hidden bg-white dark:bg-night-900 border border-slate-200 dark:border-slate-800 shadow-2xl transition-all hover:-translate-y-1">
+                        <div class="relative h-60 sm:h-72 overflow-hidden bg-slate-900">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Akashi_Kaikyo_Bridge_1.jpg/1280px-Akashi_Kaikyo_Bridge_1.jpg" alt="Akashi Kaikyo Bridge" onerror="handleBridgeImageError(this, 'Akashi Kaikyo')" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent"></div>
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-bridge-600 text-white text-xs font-bold uppercase tracking-wider shadow">
+                                <i class="fa-solid fa-star mr-1"></i> <span data-bw-i18n="spotlightBadge">Rekordchi Ko'prik</span>
+                            </div>
+                            <div class="absolute bottom-3 left-4 right-4 text-white">
+                                <p class="text-xs text-bridge-300 font-semibold uppercase tracking-wider">Japan • 1998</p>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl" id="heroSpotlightTitle">Akashi Kaikyo Ko'prigi</h3>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 divide-x divide-slate-200 dark:divide-slate-800 p-4 bg-white dark:bg-night-900 text-center">
+                            <div>
+                                <span class="block text-[11px] text-slate-500 dark:text-slate-400" data-bw-i18n="mainSpanLabel">Asosiy oraliq</span>
+                                <span class="font-mono font-bold text-sm sm:text-base text-bridge-600 dark:text-bridge-400">1,991 m</span>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-slate-500 dark:text-slate-400" data-bw-i18n="totalLengthLabel">Umumiy uzunlik</span>
+                                <span class="font-mono font-bold text-sm sm:text-base text-slate-900 dark:text-white">3,911 m</span>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-slate-500 dark:text-slate-400" data-bw-i18n="heightLabel">Balandligi</span>
+                                <span class="font-mono font-bold text-sm sm:text-base text-slate-900 dark:text-white">298 m</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTINENT / REGION FILTER BAR -->
+    <section class="bg-white dark:bg-night-900 border-b border-slate-200 dark:border-slate-800/80 py-3.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="continentPills">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN BRIDGES CATALOG -->
+    <main id="bridgesCatalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Mobile Search -->
+        <div class="lg:hidden mb-4">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-bridge-600 dark:text-bridge-400 text-sm"></i>
+                <input type="text" id="mobileBridgeSearch" oninput="syncBridgeSearch(this.value)" placeholder="Ko'prik, davlat yoki muhandis..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-bridge-500">
+            </div>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="bg-white dark:bg-night-900/95 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Bridge Type Filter -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5" data-bw-i18n="filterType">Ko'prik turi</label>
+                    <select id="bridgeTypeFilter" onchange="renderBridgeGrid()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-bridge-500">
+                        <option value="ALL" data-bw-i18n="allTypes">Barcha turlar</option>
+                        <option value="Suspension" data-bw-i18n="typeSuspension">Osma ko'prik (Suspension)</option>
+                        <option value="Cable-stayed" data-bw-i18n="typeCableStayed">Vantli ko'prik (Cable-stayed)</option>
+                        <option value="Arch" data-bw-i18n="typeArch">Kamalak / Arkali (Arch)</option>
+                        <option value="Roman Aqueduct" data-bw-i18n="typeAqueduct">Rim akvedugi (Aqueduct)</option>
+                        <option value="Bascule / Drawbridge" data-bw-i18n="typeBascule">Ochiluvchi ko'prik (Bascule)</option>
+                        <option value="Beam / Box-girder" data-bw-i18n="typeBeam">Balkali / Viaduk (Box-girder)</option>
+                    </select>
+                </div>
+
+                <!-- Sort By -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5" data-bw-i18n="sortLabel">Saralash</label>
+                    <select id="bridgeSortSelect" onchange="renderBridgeGrid()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-bridge-500">
+                        <option value="span-desc" data-bw-i18n="sortSpan">Eng uzun asosiy oraliq (m)</option>
+                        <option value="length-desc" data-bw-i18n="sortLength">Eng uzun umumiy uzunlik (m)</option>
+                        <option value="year-desc" data-bw-i18n="sortNewest">Eng yangi qurilganlar</option>
+                        <option value="year-asc" data-bw-i18n="sortOldest">Eng qadimgi ko'priklar</option>
+                    </select>
+                </div>
+
+                <!-- Quick Quiz Trigger Card -->
+                <div class="sm:col-span-2 flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
+                    <button onclick="openBridgeQuiz()" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-brain text-amber-600 dark:text-amber-400"></i>
+                        <span data-bw-i18n="quizBannerBtn">Ko'priklar bo'yicha viktorina</span>
+                    </button>
+                    <button onclick="resetAllBridgeFilters()" class="py-2.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span data-bw-i18n="resetBtn">Tozalash</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Count Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="flex items-center gap-3">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white" data-bw-i18n="catalogHeading">Dunyo Ko'priklari Katalogi</h2>
+                <span id="bridgeCountPill" class="px-3 py-1 rounded-full bg-bridge-600/10 dark:bg-bridge-500/20 text-bridge-700 dark:text-bridge-300 text-xs font-mono font-bold">16</span>
+            </div>
+        </div>
+
+        <!-- Bridges Grid -->
+        <div id="bridgesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="bridgeEmptyState" class="hidden text-center py-16 bg-white dark:bg-night-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <i class="fa-solid fa-bridge-water text-4xl text-slate-400 mb-3"></i>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1" data-bw-i18n="noResultsTitle">Ko'prik topilmadi</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4" data-bw-i18n="noResultsDesc">Qidiruv so'zini yoki filtrlarni o'zgartirib ko'ring.</p>
+            <button onclick="resetAllBridgeFilters()" class="px-5 py-2.5 rounded-xl bg-bridge-600 text-white font-bold text-sm" data-bw-i18n="resetBtn">Tozalash</button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-night-900 border-t border-slate-200 dark:border-slate-800 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-bridge-600 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-bridge text-sm"></i>
+                </div>
+                <span class="font-display font-bold text-lg text-slate-900 dark:text-white">BRIDGE WORLD</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center" data-bw-i18n="footerCopy">
+                © 2026 BRIDGE WORLD Global Bridges Encyclopedia. Haqiqiy ko'prik fotosuratlari va muhandislik ma'lumotlari.
+            </p>
+            <div class="text-xs font-mono font-bold px-3 py-1 rounded-lg bg-bridge-600/10 text-bridge-700 dark:text-bridge-300">
+                OZB • RUS • ENG
+            </div>
+        </div>
+    </footer>
+
+    <!-- BRIDGE DETAIL MODAL -->
+    <div id="bridgeDetailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="relative w-full max-w-4xl bg-white dark:bg-night-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+            <button onclick="closeBridgeModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-slate-950 text-white flex items-center justify-center backdrop-blur-md transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="bridgeModalContent"></div>
+        </div>
+    </div>
+
+    <!-- COMPARE BRIDGES MODAL -->
+    <div id="bridgeCompareModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="relative w-full max-w-5xl bg-white dark:bg-night-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto p-5 sm:p-8">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-bridge-600/15 text-bridge-600 dark:text-bridge-400 flex items-center justify-center">
+                        <i class="fa-solid fa-code-compare text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white" data-bw-i18n="compareTitle">Ko'priklarni Taqqoslash</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400" data-bw-i18n="compareSub">3 tagacha ko'prikning oraliq uzunligi, yili va konstruksiyasini solishtiring</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearBridgeCompare()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400" data-bw-i18n="resetBtn">Tozalash</button>
+                    <button onclick="closeBridgeCompare()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-night-800 text-slate-600 dark:text-slate-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="bridgeCompareBody" class="overflow-x-auto"></div>
+        </div>
+    </div>
+
+    <!-- BRIDGE MASTER QUIZ MODAL -->
+    <div id="bridgeQuizModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="relative w-full max-w-xl bg-white dark:bg-night-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 my-auto">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-graduation-cap text-amber-500 text-xl"></i>
+                    <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white" data-bw-i18n="quizModalTitle">Bridge Master Viktorina</h3>
+                </div>
+                <button onclick="closeBridgeQuiz()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-night-800 text-slate-600 dark:text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="bridgeQuizBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="bwToast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-xl bg-slate-900 dark:bg-bridge-500 text-white dark:text-night-950 shadow-xl font-bold text-xs sm:text-sm flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="bwToastMsg">Bajarildi</span>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. GRACEFUL SVG FALLBACK GENERATOR FOR EXTERNAL BRIDGE PHOTOS
+        // ============================================================
+        function handleBridgeImageError(imgEl, labelText) {
+            if (imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = "true";
+            const safeLabel = (labelText || "BRIDGE WORLD").replace(/[<>&"]/g, "");
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                    <defs>
+                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0f172a"/>
+                            <stop offset="65%" stop-color="#0369a1"/>
+                            <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="url(#skyGrad)"/>
+                    <path d="M0,330 Q400,140 800,330" fill="none" stroke="#38bdf8" stroke-width="5" opacity="0.85"/>
+                    <line x1="200" y1="160" x2="200" y2="390" stroke="#e2e8f0" stroke-width="10"/>
+                    <line x1="600" y1="160" x2="600" y2="390" stroke="#e2e8f0" stroke-width="10"/>
+                    <line x1="200" y1="165" x2="0" y2="295" stroke="#bae6fd" stroke-width="2.5"/>
+                    <line x1="200" y1="165" x2="400" y2="235" stroke="#bae6fd" stroke-width="2.5"/>
+                    <line x1="600" y1="165" x2="400" y2="235" stroke="#bae6fd" stroke-width="2.5"/>
+                    <line x1="600" y1="165" x2="800" y2="295" stroke="#bae6fd" stroke-width="2.5"/>
+                    <rect x="0" y="310" width="800" height="14" fill="#f8fafc"/>
+                    <rect x="0" y="324" width="800" height="176" fill="#082f49"/>
+                    <text x="400" y="420" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-size="26" font-weight="bold">${safeLabel}</text>
+                </svg>
+            `.trim();
+            imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        // ============================================================
+        // 2. TRANSLATIONS DICTIONARY (OZB / RUS / ENG)
+        // ============================================================
+        const bwLang = {
+            uz: {
+                tagline: "Jahon Ko'priklari Atlasi",
+                quizNav: "Viktorina",
+                compareNav: "Taqqoslash",
+                day: "Kun",
+                night: "Tun",
+                heroBadge: "MUHANDISLIK VA TARIXIY KO'PRIKLAR ENSIKLOPEDIYASI",
+                heroTitle: 'Qirg\'oqlarni va davrlarni bog\'lovchi <span class="text-bridge-600 dark:text-bridge-400">buyuk ko\'priklar</span> dunyosi',
+                heroDesc: "Osma ko'priklar, vantli viaduklar, qadimgi Rim akveduklari va tarixiy tosh ko'priklarning aniq muhandislik o'lchamlari, tarixi, haqiqiy suratlari va o'zaro taqqoslash tizimi.",
+                exploreCatalogBtn: "Ko'priklarni ko'rish",
+                quizHeroBtn: "Muhandislik viktorinasi",
+                statCataloged: "Katalogdagi ko'priklar",
+                statLongestSpan: "Eng uzun oraliq",
+                statOldest: "Eng qadimgi obida",
+                statLangs: "3 tilda to'liq matn",
+                spotlightBadge: "Rekordchi Ko'prik",
+                mainSpanLabel: "Asosiy oraliq",
+                totalLengthLabel: "Umumiy uzunlik",
+                heightLabel: "Balandligi",
+                filterType: "Ko'prik turi",
+                allTypes: "Barcha turlar",
+                typeSuspension: "Osma ko'prik (Suspension)",
+                typeCableStayed: "Vantli ko'prik (Cable-stayed)",
+                typeArch: "Kamalak / Arkali (Arch)",
+                typeAqueduct: "Rim akvedugi (Aqueduct)",
+                typeBascule: "Ochiluvchi ko'prik (Bascule)",
+                typeBeam: "Balkali / Viaduk (Box-girder)",
+                sortLabel: "Saralash",
+                sortSpan: "Eng uzun asosiy oraliq (m)",
+                sortLength: "Eng uzun umumiy uzunlik (m)",
+                sortNewest: "Eng yangi qurilganlar",
+                sortOldest: "Eng qadimgi ko'priklar",
+                quizBannerBtn: "Ko'priklar bo'yicha viktorina",
+                resetBtn: "Tozalash",
+                catalogHeading: "Dunyo Ko'priklari Katalogi",
+                noResultsTitle: "Ko'prik topilmadi",
+                noResultsDesc: "Qidiruv so'zini yoki filtrlarni o'zgartirib ko'ring.",
+                footerCopy: "© 2026 BRIDGE WORLD Global Bridges Encyclopedia. Haqiqiy ko'prik fotosuratlari va muhandislik ma'lumotlari.",
+                detailsBtn: "Batafsil ma'lumot",
+                yearBuilt: "Qurilgan yili",
+                location: "Joylashuvi",
+                architect: "Me'mor / Muhandis",
+                materials: "Materiallar",
+                keyFacts: "Muhim faktlar",
+                compareTitle: "Ko'priklarni Taqqoslash",
+                compareSub: "3 tagacha ko'prikning oraliq uzunligi, yili va konstruksiyasini solishtiring",
+                emptyCompare: "Taqqoslash ro'yxati bo'sh. Kartochkalardagi '+' tugmasini bosib 3 tagacha ko'prik qo'shing.",
+                quizModalTitle: "Bridge Master Viktorina",
+                allContinents: "Barcha qit'alar",
+                addedCompare: "Taqqoslashga qo'shildi",
+                removedCompare: "Taqqoslashdan olib tashlandi",
+                maxCompare: "Maksimal 3 ta ko'prikni taqqoslash mumkin!"
+            },
+            ru: {
+                tagline: "Атлас Мостов Мира",
+                quizNav: "Викторина",
+                compareNav: "Сравнение",
+                day: "День",
+                night: "Ночь",
+                heroBadge: "ИНЖЕНЕРНАЯ И ИСТОРИЧЕСКАЯ ЭНЦИКЛОПЕДИЯ МОСТОВ",
+                heroTitle: 'Мир <span class="text-bridge-600 dark:text-bridge-400">великих мостов</span>, соединяющих берега и эпохи',
+                heroDesc: "Точные инженерные параметры, история, реальные фотографии и сравнение висячих мостов, вантовых виадуков, римских акведуков и старинных каменных переправ.",
+                exploreCatalogBtn: "Смотреть каталог",
+                quizHeroBtn: "Инженерная викторина",
+                statCataloged: "Мостов в каталоге",
+                statLongestSpan: "Макс. пролёт",
+                statOldest: "Древнейший объект",
+                statLangs: "Полный текст на 3 языках",
+                spotlightBadge: "Рекордный Мост",
+                mainSpanLabel: "Главный пролёт",
+                totalLengthLabel: "Общая длина",
+                heightLabel: "Высота / Габарит",
+                filterType: "Тип моста",
+                allTypes: "Все типы",
+                typeSuspension: "Висячий мост (Suspension)",
+                typeCableStayed: "Вантовый мост (Cable-stayed)",
+                typeArch: "Арочный мост (Arch)",
+                typeAqueduct: "Римский акведук (Aqueduct)",
+                typeBascule: "Разводной мост (Bascule)",
+                typeBeam: "Балочный / Виадук (Box-girder)",
+                sortLabel: "Сортировка",
+                sortSpan: "По главному пролёту (м)",
+                sortLength: "По общей длине (м)",
+                sortNewest: "Сначала новые",
+                sortOldest: "Сначала древние",
+                quizBannerBtn: "Викторина по мостам мира",
+                resetBtn: "Сбросить",
+                catalogHeading: "Каталог Мостов Мира",
+                noResultsTitle: "Мосты не найдены",
+                noResultsDesc: "Попробуйте изменить поисковый запрос или фильтры.",
+                footerCopy: "© 2026 BRIDGE WORLD Global Bridges Encyclopedia. Реальные фотографии мостов и инженерные данные.",
+                detailsBtn: "Подробнее",
+                yearBuilt: "Год постройки",
+                location: "Расположение",
+                architect: "Архитектор / Инженер",
+                materials: "Материалы",
+                keyFacts: "Ключевые факты",
+                compareTitle: "Сравнение Мостов",
+                compareSub: "Сравните длину пролёта, год постройки и конструкцию до 3 мостов",
+                emptyCompare: "Список сравнения пуст. Нажмите '+' на карточках, чтобы выбрать до 3 мостов.",
+                quizModalTitle: "Викторина Bridge Master",
+                allContinents: "Все континенты",
+                addedCompare: "Добавлено к сравнению",
+                removedCompare: "Удалено из сравнения",
+                maxCompare: "Можно сравнить максимум 3 моста!"
+            },
+            en: {
+                tagline: "Global Bridges Atlas",
+                quizNav: "Quiz",
+                compareNav: "Compare",
+                day: "Day",
+                night: "Night",
+                heroBadge: "ENGINEERING & HISTORICAL BRIDGE ENCYCLOPEDIA",
+                heroTitle: 'A world of <span class="text-bridge-600 dark:text-bridge-400">iconic bridges</span> uniting shores and eras',
+                heroDesc: "Structural specifications, history, real bridge photography, and side-by-side comparison across suspension spans, cable-stayed viaducts, Roman aqueducts, and historic stone crossings.",
+                exploreCatalogBtn: "Explore Bridges",
+                quizHeroBtn: "Engineering Quiz",
+                statCataloged: "Cataloged Bridges",
+                statLongestSpan: "Longest Main Span",
+                statOldest: "Oldest Landmark",
+                statLangs: "3-Language Support",
+                spotlightBadge: "Record Span",
+                mainSpanLabel: "Main Span",
+                totalLengthLabel: "Total Length",
+                heightLabel: "Height / Clearance",
+                filterType: "Bridge Type",
+                allTypes: "All Types",
+                typeSuspension: "Suspension Bridge",
+                typeCableStayed: "Cable-stayed Bridge",
+                typeArch: "Arch Bridge",
+                typeAqueduct: "Roman Aqueduct",
+                typeBascule: "Bascule / Drawbridge",
+                typeBeam: "Beam / Box-girder Viaduct",
+                sortLabel: "Sort By",
+                sortSpan: "Longest Main Span (m)",
+                sortLength: "Longest Total Length (m)",
+                sortNewest: "Newest First",
+                sortOldest: "Oldest First",
+                quizBannerBtn: "Take Bridge Master Quiz",
+                resetBtn: "Reset",
+                catalogHeading: "World Bridges Directory",
+                noResultsTitle: "No bridges found",
+                noResultsDesc: "Try adjusting your search query or filter selections.",
+                footerCopy: "© 2026 BRIDGE WORLD Global Bridges Encyclopedia. Authentic bridge photography and structural data.",
+                detailsBtn: "Full Specs",
+                yearBuilt: "Year Completed",
+                location: "Location",
+                architect: "Architect / Engineer",
+                materials: "Primary Materials",
+                keyFacts: "Key Highlights",
+                compareTitle: "Compare Bridges",
+                compareSub: "Compare main span, total length, year built, and structure across up to 3 bridges",
+                emptyCompare: "Comparison list is empty. Click '+' on up to 3 bridge cards to compare.",
+                quizModalTitle: "Bridge Master Quiz",
+                allContinents: "All Continents",
+                addedCompare: "Added to comparison",
+                removedCompare: "Removed from comparison",
+                maxCompare: "You can compare up to 3 bridges at once!"
+            }
+        };
+
+        // ============================================================
+        // 3. COMPREHENSIVE 16-BRIDGE DATASET WITH REAL INTERNET PHOTOS
+        // ============================================================
+        const bridgesData = [
+            {
+                id: "akashi-kaikyo",
+                name: { uz: "Akashi Kaikyo Ko'prigi", ru: "Мост Акаси-Кайкё", en: "Akashi Kaikyo Bridge" },
+                country: { uz: "Yaponiya (Kobe — Avaji)", ru: "Япония (Кобе — Авадзи)", en: "Japan (Kobe – Awaji)" },
+                continent: "Asia",
+                continentLabel: { uz: "Osiyo", ru: "Азия", en: "Asia" },
+                year: 1998,
+                type: "Suspension",
+                mainSpan: 1991,
+                totalLength: 3911,
+                height: 298,
+                architect: "Satoshi Kashima",
+                materials: { uz: "Yuqori mustahkamlikdagi po'lat kabellar va temir-beton", ru: "Высокопрочная сталь и железобетон", en: "High-tensile steel cables & reinforced concrete" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjaD6N8hTNqjIerIFidLD_AJmwEHoXGBjpXCDN7i_fHA&s=10",
+                overview: {
+                    uz: "Akashi bo'g'ozi orqali o'tuvchi ushbu osma ko'prik 1,991 metr asosiy oraliqqa ega bo'lib, kuchli tayfun shamollari va zilzilalarga bardosh berish uchun loyihalashtirilgan.",
+                    ru: "Висячий мост через пролив Акаси с главным пролётом 1991 м спроектирован с учётом мощных тайфунов и сильных землетрясений.",
+                    en: "Spanning the Akashi Strait with a 1,991-meter main span, this suspension bridge is engineered to withstand severe typhoons and major earthquakes."
+                },
+                facts: {
+                    uz: ["Kobe zilzilasidan so'ng konstruksiya 2 metrga kengaygan.", "Kabellar umumiy uzunligi 300,000 km dan oshadi."],
+                    ru: ["Во время землетрясения в Кобе мост растянулся примерно на 2 метра.", "Суммарная длина проволок в тросах превышает 300 000 км."],
+                    en: ["Elongated by roughly 2 meters during the 1995 Kobe earthquake.", "Individual steel wire strands total over 300,000 km in length."]
+                }
+            },
+            {
+                id: "golden-gate",
+                name: { uz: "Golden Gate Ko'prigi", ru: "Мост Золотые Ворота", en: "Golden Gate Bridge" },
+                country: { uz: "AQSh (San-Fransisko, Kaliforniya)", ru: "США (Сан-Франциско, Калифорния)", en: "USA (San Francisco, California)" },
+                continent: "North America",
+                continentLabel: { uz: "Shimoliy Amerika", ru: "Северная Америка", en: "North America" },
+                year: 1937,
+                type: "Suspension",
+                mainSpan: 1280,
+                totalLength: 2737,
+                height: 227,
+                architect: "Joseph Strauss, Irving Morrow",
+                materials: { uz: "Konstruktiv po'lat va Art Deco minorali beton", ru: "Конструкционная сталь и бетон в стиле ар-деко", en: "Structural steel & Art Deco concrete towers" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi3vHH0kQAGl1WP6CLgSHiX_aLhTNEEXCWLzYtiAiykw&s=10",
+                overview: {
+                    uz: "San-Fransisko ko'rfazi kiraverishidagi mashhur 'International Orange' rangli osma ko'prik muhandislik estetikasi va chidamlilik timsoliga aylangan.",
+                    ru: "Знаменитый висячий мост окраски «международный оранжевый» у входа в залив Сан-Франциско стал символом инженерной эстетики.",
+                    en: "Iconic 'International Orange' suspension bridge spanning the strait into San Francisco Bay, celebrated for Art Deco towers and scenic drama."
+                },
+                facts: {
+                    uz: ["Maxsus 'International Orange' rangi tuman orasida ko'rinish uchun tanlangan.", "1937-yilda ochilganida dunyodagi eng uzun osma ko'prik bo'lgan."],
+                    ru: ["Оттенок «международный оранжевый» выбран для хорошей видимости в тумане.", "На момент открытия в 1937 году был самым длинным висячим мостом в мире."],
+                    en: ["Painted International Orange for high visibility in coastal fog.", "Held the world's longest suspension span record upon opening in 1937."]
+                }
+            },
+            {
+                id: "millau-viaduct",
+                name: { uz: "Millau Viadugi", ru: "Виадук Мийо", en: "Millau Viaduct" },
+                country: { uz: "Fransiya (Tarn daryosi vodiysi)", ru: "Франция (долина реки Тарн)", en: "France (Tarn Valley)" },
+                continent: "Europe",
+                continentLabel: { uz: "Yevropa", ru: "Europe", en: "Europe" },
+                year: 2004,
+                type: "Cable-stayed",
+                mainSpan: 342,
+                totalLength: 2460,
+                height: 343,
+                architect: "Michel Virlogeux, Norman Foster",
+                materials: { uz: "Oldindan zo'riqtirilgan beton ustunlar va po'lat yo'l qismi", ru: "Преднапряжённый бетон и стальное полотно", en: "Prestressed concrete piers & steel box deck" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT26fpyoIetzuGc07gZQjBkC2FS6lMbWv8ZxMw0oxQTUQ&s=10",
+                overview: {
+                    uz: "Tarn daryosi vodiysi uzra ko'tarilgan bu ko'p oraliqli vantli viadukning eng baland tayanchi 343 metrga yetib, dunyodagi eng baland ko'prik inshootlaridan biri hisoblanadi.",
+                    ru: "Многопролётный вантовый виадук над долиной реки Тарн с высотой опор до 343 метров — один из высочайших мостов мира.",
+                    en: "Soaring across the Tarn Valley in southern France, this cable-stayed viaduct reaches a structural height of 343 meters."
+                },
+                facts: {
+                    uz: ["P2 ustuni balandligi Eyfel minorasidan ham balandroq (343 m).", "Yo'l polotnosi millimetr aniqlikda surib o'rnatilgan."],
+                    ru: ["Опора P2 выше Эйфелевой башни (343 м).", "Пролётное строение надвигалось с высокой геометрической точностью."],
+                    en: ["Pier P2 rises 343 meters—taller than the Eiffel Tower.", "The steel deck was incrementally launched across piers with millimeter precision."]
+                }
+            },
+            {
+                id: "tower-bridge",
+                name: { uz: "Tower Bridge (London)", ru: "Тауэрский мост (Лондон)", en: "Tower Bridge" },
+                country: { uz: "Buyuk Britaniya (London)", ru: "Великобритания (Лондон)", en: "United Kingdom (London)" },
+                continent: "Europe",
+                continentLabel: { uz: "Yevropa", ru: "Европа", en: "Europe" },
+                year: 1894,
+                type: "Bascule / Drawbridge",
+                mainSpan: 61,
+                totalLength: 244,
+                height: 65,
+                architect: "Horace Jones, John Wolfe Barry",
+                materials: { uz: "Po'lat konstruksiya, granit va Portlend tosh qoplamasi", ru: "Стальной каркас, гранит и портлендский камень", en: "Structural steelwork clad in Cornish granite & Portland stone" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg791aDSH0dDSdN-0h6Ph98LG8ZV_jbENcS9IM0iqPVA&s=10",
+                overview: {
+                    uz: "Temza daryosi ustidagi Viktoriya davri durdonasi — yirik kemalar o'tishi uchun ko'tariluvchi ikki qanotli (bascule) mexanizm va gotika-viktorian minoralariga ega.",
+                    ru: "Знаменитый разводной мост через Темзу в Лондоне с двумя башнями в неоготическом стиле и подъёмными пролётами для судов.",
+                    en: "London's landmark combined suspension and bascule bridge over the River Thames, opening its central leaves for tall river vessels."
+                },
+                facts: {
+                    uz: ["Har bir ko'tariluvchi qanotning og'irligi 1,000 tonnadan ziyod.", "Yuqori piyodalar o'tish yo'laklaridan shisha pol orqali daryoni ko'rish mumkin."],
+                    ru: ["Каждое разводное крыло весит более 1000 тонн.", "В верхних галереях есть стеклянные участки пола над Темзой."],
+                    en: ["Each bascule leaf weighs over 1,000 tons with counterweights.", "High-level walkways feature glass floors overlooking traffic and the Thames."]
+                }
+            },
+            {
+                id: "brooklyn-bridge",
+                name: { uz: "Brooklyn Ko'prigi", ru: "Бруклинский мост", en: "Brooklyn Bridge" },
+                country: { uz: "AQSh (Nyu-York)", ru: "США (Нью-Йорк)", en: "USA (New York City)" },
+                continent: "North America",
+                continentLabel: { uz: "Shimoliy Amerika", ru: "North America", en: "North America" },
+                year: 1883,
+                type: "Suspension",
+                mainSpan: 486,
+                totalLength: 1834,
+                height: 84,
+                architect: "John A. Roebling, Washington Roebling",
+                materials: { uz: "Po'lat sim kabellar, granit va ohaktosh", ru: "Стальные тросы, гранит и известняк", en: "Galvanized steel wire cables, granite & Rosendale cement" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1Llfu3-KL7T4SuuhQiAV4IR_QaKSDvxYdKFj2y2P_Qg&s=10",
+                overview: {
+                    uz: "Ist-River orqali Manxetten va Bruklinni bog'lovchi XIX asr muhandislik mo'jizasi — po'lat simli osma kabellardan foydalanilgan ilk yirik ko'priklardan biri.",
+                    ru: "Один из старейших висячих мостов в США, соединяющий Манхэттен и Бруклин через Ист-Ривер, впервые построенный со стальными тросами.",
+                    en: "Spanning the East River between Manhattan and Brooklyn, this 1883 landmark pioneered steel-wire suspension cables and granite gothic arches."
+                },
+                facts: {
+                    uz: ["Qurilishda ilk bor keson (kesson) texnologiyasi keng qo'llanilgan.", "Piyodalar va velosipedchilar uchun alohida ko'tarilgan yo'lak mavjud."],
+                    ru: ["При возведении опор широко применялись кессоны.", "Над проезжей частью проходит знаменитый пешеходный променад."],
+                    en: ["Utilized deep pneumatic caissons to build river tower foundations.", "Features an elevated central promenade for pedestrians and cyclists."]
+                }
+            },
+            {
+                id: "pont-du-gard",
+                name: { uz: "Pont du Gard Akvedugi", ru: "Пон-дю-Гар", en: "Pont du Gard" },
+                country: { uz: "Fransiya (Vers-Pont-du-Gard)", ru: "Франция (Вер-Пон-дю-Гар)", en: "France (Vers-Pont-du-Gard)" },
+                continent: "Europe",
+                continentLabel: { uz: "Yevropa", ru: "Europe", en: "Europe" },
+                year: -19,
+                type: "Roman Aqueduct",
+                mainSpan: 25,
+                totalLength: 275,
+                height: 49,
+                architect: "Roman Imperial Engineers (Agrippa era)",
+                materials: { uz: "Quruq terilgan ohaktosh bloklar (ohaksiz biriktirma)", ru: "Тёсаный известняк без связующего раствора", en: "Precision-cut limestone blocks laid dry without mortar" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz4p9IhQkWtVN4GoAT60NYBRWDnbC_c4jQ0njr6Y-gXA&s=10",
+                overview: {
+                    uz: "Qadimgi Rim muhandisligining eng yaxshi saqlangan uch qavatli akveduki — Nim shahrini toza ichimlik suvi bilan ta'minlash uchun qurilgan.",
+                    ru: "Древнеримский трёхуровневый акведук через реку Гардон, созданный для снабжения водой античного города Немаус (Ним).",
+                    en: "A three-tier ancient Roman aqueduct bridge crossing the Gardon River to carry spring water into Nîmes with a gentle gradient."
+                },
+                facts: {
+                    uz: ["Uch qavatli arkalar qatoridan iborat muvozanatli konstruksiya.", "50 km uzunlikdagi suv quvurining qiyaligi atigi 2.5 sm/100 m bo'lgan."],
+                    ru: ["Конструкция состоит из трёх ярусов арок.", "Уклон всего водовода составлял около 2,5 см на 100 метров."],
+                    en: ["Built across three tiers of stone arches without mortar binding.", "Maintained a remarkably subtle hydraulic slope across roughly 50 km."]
+                }
+            },
+            {
+                id: "rialto-bridge",
+                name: { uz: "Rialto Ko'prigi", ru: "Мост Риальто", en: "Rialto Bridge" },
+                country: { uz: "Italiya (Venetsiya, Katta kanal)", ru: "Италия (Венеция, Гранд-канал)", en: "Italy (Venice, Grand Canal)" },
+                continent: "Europe",
+                continentLabel: { uz: "Yevropa", ru: "Europe", en: "Europe" },
+                year: 1591,
+                type: "Arch",
+                mainSpan: 29,
+                totalLength: 48,
+                height: 8,
+                architect: "Antonio da Ponte",
+                materials: { uz: "Istria oq marmar toshi va 12,000 yog'och qoziq", ru: "Истрийский камень и 12 000 деревянных свай", en: "Istrian stone arch supported on 12,000 timber pilings" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh-gtL2_cFpEbxjLkWfxUe2WHcaKA7F70xUjmOQiDjlA&s=10",
+                overview: {
+                    uz: "Venetsiyadagi Katta kanal ustidan o'tuvchi eng qadimgi va eng mashhur tosh ko'prik — markaziy arkasi ostida savdo do'konlari joylashgan.",
+                    ru: "Старейший и самый известный мост через Гранд-канал в Венеции с торговыми лавками по обе стороны центрального пролёта.",
+                    en: "The oldest stone bridge spanning Venice's Grand Canal, famous for its single sweeping arch and arcaded shops."
+                },
+                facts: {
+                    uz: ["Poydevori suv ostidagi minglab yog'och qoziqlarga tayangan.", "Uyg'onish davri me'morchiligining noyob namunasi."],
+                    ru: ["Основание опирается на тысячи деревянных свай в грунте лагуны.", "Яркий памятник архитектуры эпохи Возрождения."],
+                    en: ["Anchored on thousands of timber piles driven into the lagoon bed.", "A celebrated Renaissance landmark over Venice's main waterway."]
+                }
+            },
+            {
+                id: "charles-bridge",
+                name: { uz: "Karl Ko'prigi (Karluv most)", ru: "Карлов мост", en: "Charles Bridge" },
+                country: { uz: "Chexiya (Praga, Vltava daryosi)", ru: "Чехия (Прага, река Влтава)", en: "Czechia (Prague, Vltava River)" },
+                continent: "Europe",
+                continentLabel: { uz: "Yevropa", ru: "Europe", en: "Europe" },
+                year: 1402,
+                type: "Arch",
+                mainSpan: 13,
+                totalLength: 516,
+                height: 13,
+                architect: "Petr Parléř",
+                materials: { uz: "Qumtosh bloklar va barokko haykallari", ru: "Песчаниковые блоки и барочные скульптуры", en: "Sandstone ashlar masonry & Baroque statuary" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTeRNvokMbX_ky_7AIfCyYX6DJlXBz32kVxHfnn1UKnw&s=10",
+                overview: {
+                    uz: "Pragadagi Vltava daryosi uzra o'tuvchi gotika uslubidagi tarixiy tosh ko'prik — 30 ta haykal va ikki minorali darvozasi bilan mashhur.",
+                    ru: "Исторический каменный мост в готическом стиле через реку Влтаву в Праге, украшенный тридцатью скульптурами.",
+                    en: "Medieval stone arch bridge across the Vltava in Prague, lined with 30 Baroque statues and flanked by Gothic towers."
+                },
+                facts: {
+                    uz: ["O'rta asrlarda Markaziy Yevropadagi eng muhim savdo yo'lagi bo'lgan.", "Tosh qorishmasiga tuxum sarig'i qo'shilgani haqida rivoyat bor."],
+                    ru: ["В Средние века был важнейшей переправой в Центральной Европе.", "По преданию, в раствор добавляли яичный желток для прочности."],
+                    en: ["Served for centuries as a vital overland link across Central Europe.", "Local lore claims egg yolks were mixed into the mortar for strength."]
+                }
+            },
+            {
+                id: "oresund-bridge",
+                name: { uz: "Oresund Ko'prigi", ru: "Эресуннский мост", en: "Øresund Bridge" },
+                country: { uz: "Daniya — Shvetsiya (Kopengagen — Malmyo)", ru: "Дания — Швеция (Копенгаген — Мальмё)", en: "Denmark – Sweden (Copenhagen – Malmö)" },
+                continent: "Europe",
+                continentLabel: { uz: "Yevropa", ru: "Europe", en: "Europe" },
+                year: 2000,
+                type: "Cable-stayed",
+                mainSpan: 490,
+                totalLength: 7845,
+                height: 57,
+                architect: "George K. S. Rotne",
+                materials: { uz: "Po'lat vantlar, temir-beton va ikki qavatli temir yo'l/avtoyo'l", ru: "Стальные ванты и железобетон с двухъярусным движением", en: "Steel cable-stayed span & reinforced concrete dual-level deck" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPPYjU7bH004-reD3DhHVBBpAsGYY9nFt7u6fdBC6gXg&s=10",
+                overview: {
+                    uz: "Daniya va Shvetsiyani bog'lovchi ushbu majmua ko'prik, sun'iy orol (Peberholm) va suv osti tunnelidan iborat bo'lib, ham avtomobil, ham poyezd qatnoviga mo'ljallangan.",
+                    ru: "Комбинированный мост-тоннель через пролив Эресунн между Данией и Швецией с автомобильной магистралью и железной дорогой.",
+                    en: "Combined cable-stayed bridge and immersed tunnel linking Copenhagen and Malmö across the Øresund strait with road and rail decks."
+                },
+                facts: {
+                    uz: ["Ko'prik sun'iy Peberholm orolida suv osti tunneliga ulanadi.", "Ikki davlat o'rtasidagi transport aloqasini tubdan tezlashtirgan."],
+                    ru: ["Мост переходит в подводный тоннель на искусственном острове Пеберхольм.", "Соединяет транспортные сети Скандинавии и континентальной Европы."],
+                    en: ["Transitions into an underwater tunnel on the artificial Peberholm island.", "Carries both highway lanes and high-speed rail tracks."]
+                }
+            },
+            {
+                id: "bixby-creek",
+                name: { uz: "Bixby Creek Ko'prigi", ru: "Мост Биксби-Крик", en: "Bixby Creek Bridge" },
+                country: { uz: "AQSh (Big Sur, Kaliforniya)", ru: "США (Биг-Сур, Калифорния)", en: "USA (Big Sur, California)" },
+                continent: "North America",
+                continentLabel: { uz: "Shimoliy Amerika", ru: "North America", en: "North America" },
+                year: 1932,
+                type: "Arch",
+                mainSpan: 110,
+                totalLength: 218,
+                height: 85,
+                architect: "C. H. Purcell, F. W. Panhorst",
+                materials: { uz: "Temir-beton ochiq kamalak (spandrel-braced arch)", ru: "Железобетонная открытая арка", en: "Reinforced concrete open-spandrel arch" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7Yeas7pkAAgFGZZEbN7dwAbQ5sinpzkU3TayxPFizLw&s=10",
+                overview: {
+                    uz: "Kaliforniyaning Tinch okeani sohilidagi tik qoyalar ustidan o'tuvchi bu betakror arkali ko'prik Highway 1 yo'lining eng ko'p suratga olinadigan ramzlaridan biridir.",
+                    ru: "Эффектный бетонный арочный мост на живописном побережье Биг-Сур в Калифорнии — один из самых фотографируемых на трассе Highway 1.",
+                    en: "Sweeping concrete open-spandrel arch spanning a rugged coastal canyon along California's Pacific Coast Highway 1."
+                },
+                facts: {
+                    uz: ["Qurilgan paytda dunyodagi eng baland beton arkali ko'priklardan biri bo'lgan.", "Tinch okeani qoyalarining tabiiy siluetiga uyg'unlashgan."],
+                    ru: ["На момент открытия входил в число высочайших бетонных арочных мостов.", "Стал визуальным символом побережья Биг-Сур."],
+                    en: ["Among the tallest concrete arch bridges in the world when completed in 1932.", "An iconic visual landmark along the Big Sur coast."]
+                }
+            },
+            {
+                id: "khaju-bridge",
+                name: { uz: "Xaju Ko'prigi (Pol-e Khaju)", ru: "Мост Хаджу (Isfahan)", en: "Khaju Bridge" },
+                country: { uz: "Eron (Isfaxon, Zayandeh daryosi)", ru: "Иран (Исфахан, река Заянде)", en: "Iran (Isfahan, Zayandeh River)" },
+                continent: "Asia",
+                continentLabel: { uz: "Osiyo", ru: "Asia", en: "Asia" },
+                year: 1650,
+                type: "Arch",
+                mainSpan: 12,
+                totalLength: 132,
+                height: 10,
+                architect: "Safavid Persian Architects (Shah Abbas II)",
+                materials: { uz: "Pishiq g'isht, tosh va bezakli koshinlar", ru: "Обожжённый кирпич, камень и изразцы", en: "Fired brick, stone piers & Persian tilework" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCPu5CrksUIhrcC0TpS0s7EIo8CYNn9TkBbQppkyEZow&s=10",
+                overview: {
+                    uz: "Safaviylar davrida qurilgan Xaju ko'prigi nafaqat transport o'tish joyi, balki suv oqimini boshqaruvchi to'g'on va dam olish pavilyoni vazifasini ham bajargan.",
+                    ru: "Исторический арочный мост эпохи Сефевидов в Исфахане, совмещавший функции переправы, плотины и места отдыха.",
+                    en: "Historic Safavid-era arch bridge in Isfahan doubling as a weir and sluice structure with vaulted pavilions."
+                },
+                facts: {
+                    uz: ["23 ta arkali oraliqqa va suv sathini rostlovchi shlyuzlarga ega.", "Markaziy pavilyonda hukmdorlar uchun maxsus o'rindiq bo'lgan."],
+                    ru: ["Имеет 23 арочных пролёта и шлюзы для регулирования уровня воды.", "В центре расположен павильон с местом для шаха."],
+                    en: ["Features 23 pointed arches and sluice gates regulating river flow.", "Includes a central octagonal pavilion designed for royal viewing."]
+                }
+            },
+            {
+                id: "tsing-ma-bridge",
+                name: { uz: "Tsing Ma Ko'prigi", ru: "Мост Цин Ма", en: "Tsing Ma Bridge" },
+                country: { uz: "Xitoy (Gonkong)", ru: "Китай (Гонконг)", en: "China (Hong Kong)" },
+                continent: "Asia",
+                continentLabel: { uz: "Osiyo", ru: "Asia", en: "Asia" },
+                year: 1997,
+                type: "Suspension",
+                mainSpan: 1377,
+                totalLength: 2160,
+                height: 206,
+                architect: "Mott MacDonald",
+                materials: { uz: "Po'lat kabellar, po'lat fermalar va ikki qavatli yo'l", ru: "Стальные тросы, ферменные конструкции и двухъярусный настил", en: "Steel suspension cables, trusses & double-deck road/rail" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQQquRJ0a6zf96uxWS3Y4d7mDoDRNVAEHG9BxsCfqeQ&s=10",
+                overview: {
+                    uz: "Gonkongdagi Tsing Yi va Ma Wan orollarini bog'lovchi ulkan osma ko'prik — ham avtomobil trassasini, ham tezyurar temir yo'l liniyasini o'tkazadi.",
+                    ru: "Крупный висячий мост в Гонконге, соединяющий острова Цинъи и Мавань и пропускающий как автотранспорт, так и железнодорожные составы.",
+                    en: "Major suspension bridge in Hong Kong carrying both highway lanes and railway tracks across the Ma Wan channel."
+                },
+                facts: {
+                    uz: ["Temir yo'l va avtomobil harakatini birgalikda o'tkazuvchi eng uzun osma ko'priklardan.", "Kuchli shamol paytida maxsus yopiq pastki qavatdan foydalaniladi."],
+                    ru: ["Один из крупнейших висячих мостов со совмещённым авто- и ж/д движением.", "Нижний ярус защищает поезда и транспорт при сильных ветрах."],
+                    en: ["Among the longest suspension bridges carrying heavy rail traffic.", "Enclosed lower deck shields rail and traffic during severe storms."]
+                }
+            },
+            {
+                id: "hangzhou-bay-bridge",
+                name: { uz: "Xanchjou Ko'rfazi Ko'prigi", ru: "Мост через залив Ханчжоувань", en: "Hangzhou Bay Bridge" },
+                country: { uz: "Xitoy (Chjejiang)", ru: "Китай (Чжэцзян)", en: "China (Zhejiang)" },
+                continent: "Asia",
+                continentLabel: { uz: "Osiyo", ru: "Asia", en: "Asia" },
+                year: 2008,
+                type: "Cable-stayed",
+                mainSpan: 448,
+                totalLength: 35673,
+                height: 62,
+                architect: "China Communications Construction Group",
+                materials: { uz: "Temir-beton qoziqlar, po'lat kabellar va 6 polosali yo'l", ru: "Железобетонные сваи, ванты и шестиполосная магистраль", en: "Concrete piles, steel cables & 6-lane expressway deck" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-pvvYTaD1zKkdtLDqnC9jucu6GEqhrThwusMhBFrsuQ&s=10",
+                overview: {
+                    uz: "35.6 km uzunlikdagi ulkan dengiz usti magistral ko'prigi Shanxay va Ningbo o'rtasidagi masofani sezilarli darajada qisqartirgan.",
+                    ru: "Грандиозный 35,6-километровый морской мостовой переход в Китае, существенно сокративший путь между Шанхаем и Нинбо.",
+                    en: "Spanning 35.6 km across Hangzhou Bay in eastern China, this trans-oceanic crossing shortens travel between Shanghai and Ningbo."
+                },
+                facts: {
+                    uz: ["Dunyodagi eng uzun dengiz usti ko'priklaridan biri.", "O'rtasida kuzatuv maydonchasi va xizmat ko'rsatish platformasi bor."],
+                    ru: ["Один из самых протяжённых морских мостов в мире.", "Оснащён смотровой платформой и сервисной зоной посередине."],
+                    en: ["One of the longest trans-oceanic bridge crossings in the world.", "Includes a mid-bay service platform and observation deck."]
+                }
+            },
+            {
+                id: "ponte-vecchio",
+                name: { uz: "Ponte Vecchio", ru: "Понте Веккьо", en: "Ponte Vecchio" },
+                country: { uz: "Italiya (Florensiya, Arno daryosi)", ru: "Италия (Флоренция, река Арно)", en: "Italy (Florence, Arno River)" },
+                continent: "Europe",
+                continentLabel: { uz: "Yevropa", ru: "Europe", en: "Europe" },
+                year: 1345,
+                type: "Arch",
+                mainSpan: 30,
+                totalLength: 84,
+                height: 12,
+                architect: "Neri di Fioravante (attributed)",
+                materials: { uz: "Toskana toshi, g'isht va yog'och ustki qavatlar", ru: "Тосканский камень, кирпич и деревянные надстройки", en: "Tuscan stone arches, brick & timber-framed shops" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1dnNSvJHiAfINgziS32Kh8iBNcng9OE4iEeYiiwyDcg&s=10",
+                overview: {
+                    uz: "Florensiyadagi Arno daryosi ustidagi o'rta asr arkali ko'prigi — ustiga qurilgan do'konlar va Vasari koridori bilan butun dunyoga mashhur.",
+                    ru: "Знаменитый средневековый арочный мост через реку Арно во Флоренции с лавками вдоль проезжей части и коридором Вазари.",
+                    en: "Medieval segmental arch bridge across Florence's Arno River lined with historic shops and topped by the Vasari Corridor."
+                },
+                facts: {
+                    uz: ["Ikkinchi jahon urushi paytida Florensiyadagi yagona saqlanib qolgan ko'prik.", "Bugungi kunda asosan zargarlik do'konlari joylashgan."],
+                    ru: ["Единственный мост Флоренции, уцелевший во время Второй мировой войны.", "Сегодня на мосту располагаются ювелирные мастерские и магазины."],
+                    en: ["The only bridge across the Arno in Florence spared during World War II.", "Renowned today for traditional goldsmith and jewelry shops."]
+                }
+            },
+            {
+                id: "sydney-harbour",
+                name: { uz: "Sydney Harbour Ko'prigi", ru: "Мост Харбор-Бридж (Сидней)", en: "Sydney Harbour Bridge" },
+                country: { uz: "Avstraliya (Sidney)", ru: "Австралия (Сидней)", en: "Australia (Sydney)" },
+                continent: "Oceania",
+                continentLabel: { uz: "Okeaniya", ru: "Oceania", en: "Oceania" },
+                year: 1932,
+                type: "Arch",
+                mainSpan: 503,
+                totalLength: 1149,
+                height: 134,
+                architect: "John Bradfield",
+                materials: { uz: "Po'lat arkali konstruksiya va granit pilonlar", ru: "Стальная арка и гранитные пилоны", en: "Through-arch steel structure & granite pylons" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNJNSymIZ0VnnCSXCBcWGrSGxUZLjdn1ND9_T8N5pVSw&s=10",
+                overview: {
+                    uz: "Sidney bandargohi uzra yoyilgan ulkan po'lat arkali ko'prik — 'The Coathanger' nomi bilan tanilgan va shaharning asosiy ramzlaridan biridir.",
+                    ru: "Мощный стальной арочный мост через Сиднейскую гавань, получивший прозвище «Вешалка», — один из главных символов Австралии.",
+                    en: "Steel through-arch bridge spanning Sydney Harbour, affectionately nicknamed 'The Coathanger' and paired with the Opera House."
+                },
+                facts: {
+                    uz: ["Dunyodagi eng keng po'lat arkali ko'priklardan biri (48.8 m kenglik).", "Arkasi bo'ylab maxsus alpinistlik ekskursiyalari o'tkaziladi."],
+                    ru: ["Один из самых широких арочных мостов в мире (ширина настила 48,8 м).", "По арке проводятся популярные экскурсии BridgeClimb."],
+                    en: ["One of the widest long-span arch bridges at 48.8 meters wide.", "Famous for guided BridgeClimb ascents along its upper steel arch."]
+                }
+            },
+            {
+                id: "sunshine-skyway",
+                name: { uz: "Sunshine Skyway Ko'prigi", ru: "Мост Саншайн-Скайуэй", en: "Sunshine Skyway Bridge" },
+                country: { uz: "AQSh (Tampa ko'rfazi, Florida)", ru: "США (залив Тампа, Флорида)", en: "USA (Tampa Bay, Florida)" },
+                continent: "North America",
+                continentLabel: { uz: "Shimoliy Amerika", ru: "North America", en: "North America" },
+                year: 1987,
+                type: "Cable-stayed",
+                mainSpan: 366,
+                totalLength: 6660,
+                height: 131,
+                architect: "Figg and Muller Engineers",
+                materials: { uz: "Po'lat vant kabellar va yig'ma temir-beton segmentlar", ru: "Вантовые тросы и сборный железобетон", en: "Precast concrete segmental box girders & steel stay cables" },
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIGzjCL5blWI1s0nNPUpqD4USUhB6ilT5unNo-SiavLA&s=10",
+                overview: {
+                    uz: "Tampa ko'rfazi ustidan o'tuvchi zamonaviy vantli ko'prik — yorqin sariq kabellari va kema to'qnashuvidan himoyalovchi delfin (dolphin) to'siqlari bilan ajralib turadi.",
+                    ru: "Современный вантовый мост через залив Тампа во Флориде с характерными жёлтыми вантами и мощными защитными барьерами от судов.",
+                    en: "Cable-stayed bridge crossing Tampa Bay in Florida, distinguished by bright yellow stay cables and heavy ship-impact protection dolphins."
+                },
+                facts: {
+                    uz: ["Asosiy tayanchlari atrofida kemalar zarbasidan himoya to'siqlari o'rnatilgan.", "Florida qirg'og'ining eng baland ko'prigi hisoblanadi."],
+                    ru: ["Вокруг главных опор возведены мощные защитные сооружения от навала судов.", "Самый высокий мост во Флориде."],
+                    en: ["Equipped with massive protective dolphins to shield main piers from vessel impact.", "The highest bridge in the state of Florida."]
+                }
+            }
+        ];
+
+        // ============================================================
+        // 4. TRILINGUAL BRIDGE MASTER QUIZ QUESTIONS
+        // ============================================================
+        const bridgeQuizQuestions = [
+            {
+                q: {
+                    uz: "Qaysi ko'prik 1,991 metr asosiy oraliqqa ega bo'lib, Yaponiyada joylashgan?",
+                    ru: "Какой мост в Японии имеет главный пролёт 1991 метр?",
+                    en: "Which bridge in Japan features a 1,991-meter main span?"
+                },
+                options: {
+                    uz: ["Akashi Kaikyo Ko'prigi", "Millau Viadugi", "Rialto Ko'prigi", "Karl Ko'prigi"],
+                    ru: ["Мост Акаси-Кайкё", "Виадук Мийо", "Мост Риальто", "Карлов мост"],
+                    en: ["Akashi Kaikyo Bridge", "Millau Viaduct", "Rialto Bridge", "Charles Bridge"]
+                },
+                correct: 0
+            },
+            {
+                q: {
+                    uz: "Qadimgi Rim akveduki Pont du Gard qaysi davlatda joylashgan?",
+                    ru: "В какой стране находится древнеримский акведук Пон-дю-Гар?",
+                    en: "In which country is the ancient Roman aqueduct Pont du Gard located?"
+                },
+                options: {
+                    uz: ["Italiya", "Fransiya", "AQSh", "Yaponiya"],
+                    ru: ["Италия", "Франция", "США", "Япония"],
+                    en: ["Italy", "France", "USA", "Japan"]
+                },
+                correct: 1
+            },
+            {
+                q: {
+                    uz: "Venetsiyadagi Katta kanal ustidagi eng mashhur tosh arkali ko'prik qaysi?",
+                    ru: "Какой знаменитый арочный мост находится над Гранд-каналом в Венеции?",
+                    en: "Which famous stone arch bridge crosses Venice's Grand Canal?"
+                },
+                options: {
+                    uz: ["Tower Bridge", "Rialto Ko'prigi", "Brooklyn Ko'prigi", "Oresund Ko'prigi"],
+                    ru: ["Тауэрский мост", "Мост Риальто", "Бруклинский мост", "Эресуннский мост"],
+                    en: ["Tower Bridge", "Rialto Bridge", "Brooklyn Bridge", "Øresund Bridge"]
+                },
+                correct: 1
+            },
+            {
+                q: {
+                    uz: "Daniya va Shvetsiyani bog'lovchi ko'prik va tunnel majmuasi qanday ataladi?",
+                    ru: "Как называется мостовой и тоннельный переход между Данией и Швецией?",
+                    en: "What is the name of the bridge-tunnel link connecting Denmark and Sweden?"
+                },
+                options: {
+                    uz: ["Oresund Ko'prigi", "Bixby Creek", "Xaju Ko'prigi", "Ponte Vecchio"],
+                    ru: ["Эресуннский мост", "Биксби-Крик", "Мост Хаджу", "Понте Веккьо"],
+                    en: ["Øresund Bridge", "Bixby Creek Bridge", "Khaju Bridge", "Ponte Vecchio"]
+                },
+                correct: 0
+            }
+        ];
+
+        // ============================================================
+        // 5. STATE, THEME, LANGUAGE & RENDERING LOGIC
+        // ============================================================
+        let currentBwLang = 'uz';
+        let selectedContinent = 'ALL';
+        let bridgeSearchQuery = '';
+        let compareBridgeIds = JSON.parse(localStorage.getItem('bridgeworld_compare') || '[]');
+        let quizPos = 0;
+        let quizPts = 0;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('bridgeworld_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+            updateBwThemeUI();
+            updateBwCompareBadge();
+            setBridgeLang('uz');
+        });
+
+        function toggleBridgeTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('bridgeworld_theme', isDark ? 'dark' : 'light');
+            updateBwThemeUI();
+        }
+
+        function updateBwThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('bwThemeIcon');
+            const label = document.getElementById('bwThemeLabel');
+            if (isDark) {
+                icon.className = 'fa-solid fa-moon text-sm';
+                label.textContent = bwLang[currentBwLang].night;
+            } else {
+                icon.className = 'fa-solid fa-sun text-sm';
+                label.textContent = bwLang[currentBwLang].day;
+            }
+        }
+
+        function setBridgeLang(lang) {
+            currentBwLang = lang;
+            document.documentElement.lang = lang;
+
+            ['uz', 'ru', 'en'].forEach(l => {
+                const btn = document.getElementById(`bw-lang-${l}`);
+                if (l === lang) {
+                    btn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-bridge-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+                }
+            });
+
+            document.querySelectorAll('[data-bw-i18n]').forEach(el => {
+                const key = el.getAttribute('data-bw-i18n');
+                if (bwLang[lang][key]) {
+                    if (key === 'heroTitle') {
+                        el.innerHTML = bwLang[lang][key];
+                    } else {
+                        el.textContent = bwLang[lang][key];
+                    }
+                }
+            });
+
+            const akashi = bridgesData.find(b => b.id === 'akashi-kaikyo');
+            if (akashi) {
+                document.getElementById('heroSpotlightTitle').textContent = akashi.name[lang];
+            }
+
+            updateBwThemeUI();
+            renderContinentPills();
+            renderBridgeGrid();
+        }
+
+        function renderContinentPills() {
+            const continents = [
+                { key: 'ALL', label: bwLang[currentBwLang].allContinents },
+                { key: 'Asia', label: { uz: "Osiyo", ru: "Азия", en: "Asia" }[currentBwLang] },
+                { key: 'Europe', label: { uz: "Yevropa", ru: "Европа", en: "Europe" }[currentBwLang] },
+                { key: 'North America', label: { uz: "Shimoliy Amerika", ru: "Северная Америка", en: "North America" }[currentBwLang] },
+                { key: 'Oceania', label: { uz: "Okeaniya", ru: "Океания", en: "Oceania" }[currentBwLang] }
+            ];
+
+            document.getElementById('continentPills').innerHTML = continents.map(c => {
+                const active = selectedContinent === c.key;
+                return `
+                    <button onclick="selectContinent('${c.key}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                        active
+                            ? 'bg-bridge-600 text-white shadow-md shadow-bridge-600/25'
+                            : 'bg-slate-100 hover:bg-slate-200 dark:bg-night-800 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    }">
+                        ${c.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectContinent(contKey) {
+            selectedContinent = contKey;
+            renderContinentPills();
+            renderBridgeGrid();
+        }
+
+        function syncBridgeSearch(val) {
+            bridgeSearchQuery = val.trim().toLowerCase();
+            const dEl = document.getElementById('desktopBridgeSearch');
+            const mEl = document.getElementById('mobileBridgeSearch');
+            if (dEl && dEl.value !== val) dEl.value = val;
+            if (mEl && mEl.value !== val) mEl.value = val;
+            renderBridgeGrid();
+        }
+
+        function resetAllBridgeFilters() {
+            selectedContinent = 'ALL';
+            bridgeSearchQuery = '';
+            document.getElementById('desktopBridgeSearch').value = '';
+            document.getElementById('mobileBridgeSearch').value = '';
+            document.getElementById('bridgeTypeFilter').value = 'ALL';
+            document.getElementById('bridgeSortSelect').value = 'span-desc';
+            renderContinentPills();
+            renderBridgeGrid();
+        }
+
+        function renderBridgeGrid() {
+            const typeVal = document.getElementById('bridgeTypeFilter').value;
+            const sortVal = document.getElementById('bridgeSortSelect').value;
+
+            let list = bridgesData.filter(b => {
+                if (selectedContinent !== 'ALL' && b.continent !== selectedContinent) return false;
+                if (typeVal !== 'ALL' && b.type !== typeVal) return false;
+                if (bridgeSearchQuery) {
+                    const hay = `${b.name.uz} ${b.name.ru} ${b.name.en} ${b.country[currentBwLang]} ${b.architect} ${b.type}`.toLowerCase();
+                    if (!hay.includes(bridgeSearchQuery)) return false;
+                }
+                return true;
+            });
+
+            if (sortVal === 'span-desc') {
+                list.sort((a, b) => b.mainSpan - a.mainSpan);
+            } else if (sortVal === 'length-desc') {
+                list.sort((a, b) => b.totalLength - a.totalLength);
+            } else if (sortVal === 'year-desc') {
+                list.sort((a, b) => b.year - a.year);
+            } else if (sortVal === 'year-asc') {
+                list.sort((a, b) => a.year - b.year);
+            }
+
+            document.getElementById('bridgeCountPill').textContent = list.length;
+            const grid = document.getElementById('bridgesGrid');
+            const empty = document.getElementById('bridgeEmptyState');
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            const t = bwLang[currentBwLang];
+
+            grid.innerHTML = list.map(b => {
+                const isComp = compareBridgeIds.includes(b.id);
+                const yearFormatted = b.year < 0 ? `${Math.abs(b.year)} BCE` : `${b.year}`;
+
+                return `
+                    <article class="bridge-card group bg-white dark:bg-night-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-bridge-500/40 transition-all duration-300 flex flex-col">
+                        <div class="relative h-48 sm:h-52 overflow-hidden bg-slate-900 cursor-pointer" onclick="openBridgeModal('${b.id}')">
+                            <img src="${b.image}" alt="${b.name[currentBwLang]}" loading="lazy" onerror="handleBridgeImageError(this, '${b.name.en}')" class="bridge-card-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/20"></div>
+
+                            <!-- Year & Type -->
+                            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-950/80 text-white backdrop-blur-md">
+                                    ${yearFormatted}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-bridge-600/90 text-white backdrop-blur-md">
+                                    ${b.type}
+                                </span>
+                            </div>
+
+                            <!-- Compare Button -->
+                            <button onclick="event.stopPropagation(); toggleBridgeCompare('${b.id}');" class="absolute top-3 right-3 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all ${
+                                isComp ? 'bg-bridge-600 text-white shadow-md' : 'bg-slate-950/65 hover:bg-slate-950 text-white'
+                            }" title="Compare">
+                                <i class="fa-solid ${isComp ? 'fa-check' : 'fa-plus'} text-xs"></i>
+                            </button>
+
+                            <!-- Country -->
+                            <div class="absolute bottom-3 left-3.5 right-3.5 text-white text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-bridge-400"></i>
+                                <span class="line-clamp-1">${b.country[currentBwLang]}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 onclick="openBridgeModal('${b.id}')" class="cursor-pointer font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-bridge-600 dark:group-hover:text-bridge-400 transition-colors line-clamp-1">
+                                    ${b.name[currentBwLang]}
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                                    ${b.overview[currentBwLang]}
+                                </p>
+                            </div>
+
+                            <!-- Specs Grid -->
+                            <div class="grid grid-cols-2 gap-2 my-4 p-2.5 rounded-xl bg-slate-50 dark:bg-night-800/80 border border-slate-100 dark:border-slate-800 text-center">
+                                <div>
+                                    <span class="block text-[10px] uppercase text-slate-400 font-semibold">${t.mainSpanLabel}</span>
+                                    <span class="font-mono font-bold text-xs sm:text-sm text-bridge-600 dark:text-bridge-400">${b.mainSpan.toLocaleString()} m</span>
+                                </div>
+                                <div class="border-l border-slate-200 dark:border-slate-700">
+                                    <span class="block text-[10px] uppercase text-slate-400 font-semibold">${t.totalLengthLabel}</span>
+                                    <span class="font-mono font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">${b.totalLength.toLocaleString()} m</span>
+                                </div>
+                            </div>
+
+                            <button onclick="openBridgeModal('${b.id}')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-bridge-600 dark:bg-night-800 dark:hover:bg-bridge-600 text-slate-800 hover:text-white dark:text-slate-200 dark:hover:text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                                <span>${t.detailsBtn}</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 6. BRIDGE DETAIL MODAL
+        // ============================================================
+        function openBridgeModal(bridgeId) {
+            const b = bridgesData.find(item => item.id === bridgeId);
+            if (!b) return;
+            const t = bwLang[currentBwLang];
+            const isComp = compareBridgeIds.includes(b.id);
+            const yearFormatted = b.year < 0 ? `${Math.abs(b.year)} BCE` : `${b.year}`;
+
+            document.getElementById('bridgeModalContent').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-6 relative min-h-[260px] sm:min-h-[360px] bg-slate-950">
+                        <img src="${b.image}" alt="${b.name[currentBwLang]}" onerror="handleBridgeImageError(this, '${b.name.en}')" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 text-white">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md bg-bridge-600 text-xs font-bold">${b.type}</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-white/15 backdrop-blur-md text-xs font-mono font-bold">${yearFormatted}</span>
+                            </div>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight">${b.name[currentBwLang]}</h2>
+                            <p class="text-xs text-bridge-300 mt-1 font-semibold">${b.country[currentBwLang]}</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 p-5 sm:p-7 max-h-[82vh] overflow-y-auto space-y-5">
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            ${b.overview[currentBwLang]}
+                        </p>
+
+                        <!-- Engineering Metrics -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="p-3 rounded-2xl bg-bridge-600/10 border border-bridge-500/20 text-center">
+                                <div class="text-[10px] font-bold uppercase text-bridge-700 dark:text-bridge-300">${t.mainSpanLabel}</div>
+                                <div class="font-mono font-bold text-base sm:text-lg text-slate-900 dark:text-white">${b.mainSpan.toLocaleString()} m</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-100 dark:bg-night-800 border border-slate-200 dark:border-slate-700 text-center">
+                                <div class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">${t.totalLengthLabel}</div>
+                                <div class="font-mono font-bold text-base sm:text-lg text-slate-900 dark:text-white">${b.totalLength.toLocaleString()} m</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-center">
+                                <div class="text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">${t.heightLabel}</div>
+                                <div class="font-mono font-bold text-base sm:text-lg text-slate-900 dark:text-white">${b.height} m</div>
+                            </div>
+                        </div>
+
+                        <!-- Metadata Table -->
+                        <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm border-y border-slate-200 dark:border-slate-800">
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <span class="text-slate-500 dark:text-slate-400 font-semibold">${t.architect}</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-right">${b.architect}</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <span class="text-slate-500 dark:text-slate-400 font-semibold">${t.materials}</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-right">${b.materials[currentBwLang]}</span>
+                            </div>
+                        </div>
+
+                        <!-- Key Facts -->
+                        <div>
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-bridge-600 dark:text-bridge-400 mb-2">${t.keyFacts}</h4>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                ${b.facts[currentBwLang].map(f => `
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check-circle text-bridge-500 mt-1 text-xs"></i>
+                                        <span>${f}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <button onclick="toggleBridgeCompare('${b.id}'); openBridgeModal('${b.id}');" class="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 ${
+                            isComp ? 'bg-emerald-600 text-white' : 'bg-bridge-600 hover:bg-bridge-700 text-white'
+                        }">
+                            <i class="fa-solid ${isComp ? 'fa-check' : 'fa-code-compare'}"></i>
+                            <span>${t.compareNav}</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('bridgeDetailModal').classList.remove('hidden');
+        }
+
+        function closeBridgeModal() {
+            document.getElementById('bridgeDetailModal').classList.add('hidden');
+        }
+
+        // ============================================================
+        // 7. SIDE-BY-SIDE BRIDGE COMPARISON
+        // ============================================================
+        function toggleBridgeCompare(bridgeId) {
+            const idx = compareBridgeIds.indexOf(bridgeId);
+            if (idx === -1) {
+                if (compareBridgeIds.length >= 3) {
+                    showBwToast(bwLang[currentBwLang].maxCompare);
+                    return;
+                }
+                compareBridgeIds.push(bridgeId);
+                showBwToast(bwLang[currentBwLang].addedCompare);
+            } else {
+                compareBridgeIds.splice(idx, 1);
+                showBwToast(bwLang[currentBwLang].removedCompare);
+            }
+            localStorage.setItem('bridgeworld_compare', JSON.stringify(compareBridgeIds));
+            updateBwCompareBadge();
+            renderBridgeGrid();
+        }
+
+        function clearBridgeCompare() {
+            compareBridgeIds = [];
+            localStorage.setItem('bridgeworld_compare', JSON.stringify(compareBridgeIds));
+            updateBwCompareBadge();
+            renderBridgeGrid();
+            openBridgeCompare();
+        }
+
+        function updateBwCompareBadge() {
+            document.getElementById('bridgeCompareBadge').textContent = `${compareBridgeIds.length}/3`;
+        }
+
+        function openBridgeCompare() {
+            const body = document.getElementById('bridgeCompareBody');
+            const t = bwLang[currentBwLang];
+            const selected = compareBridgeIds.map(id => bridgesData.find(b => b.id === id)).filter(Boolean);
+
+            if (selected.length === 0) {
+                body.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-code-compare text-4xl text-slate-300 dark:text-slate-700 mb-3"></i>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">${t.emptyCompare}</p>
+                    </div>
+                `;
+            } else {
+                const maxSpan = Math.max(...selected.map(b => b.mainSpan));
+                const maxLen = Math.max(...selected.map(b => b.totalLength));
+
+                body.innerHTML = `
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr>
+                                <th class="p-3 w-1/4 text-xs uppercase text-slate-400 font-bold">Spec</th>
+                                ${selected.map(b => `
+                                    <th class="p-3 w-1/4 align-top">
+                                        <div class="relative h-28 rounded-xl overflow-hidden mb-2 bg-slate-900">
+                                            <img src="${b.image}" onerror="handleBridgeImageError(this, '${b.name.en}')" class="w-full h-full object-cover">
+                                            <button onclick="toggleBridgeCompare('${b.id}'); openBridgeCompare();" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-950/75 text-white text-xs flex items-center justify-center hover:bg-rose-600">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                        <div class="text-[11px] font-bold text-bridge-600 dark:text-bridge-400">${b.type}</div>
+                                        <div class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">${b.name[currentBwLang]}</div>
+                                    </th>
+                                `).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.mainSpanLabel}</td>
+                                ${selected.map(b => `<td class="p-3 font-mono font-bold ${b.mainSpan === maxSpan ? 'text-emerald-600 dark:text-emerald-400' : ''}">${b.mainSpan.toLocaleString()} m ${b.mainSpan === maxSpan ? '🏆' : ''}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.totalLengthLabel}</td>
+                                ${selected.map(b => `<td class="p-3 font-mono font-bold ${b.totalLength === maxLen ? 'text-emerald-600 dark:text-emerald-400' : ''}">${b.totalLength.toLocaleString()} m</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.heightLabel}</td>
+                                ${selected.map(b => `<td class="p-3 font-mono font-bold">${b.height} m</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.yearBuilt}</td>
+                                ${selected.map(b => `<td class="p-3 font-mono font-bold">${b.year < 0 ? Math.abs(b.year) + ' BCE' : b.year}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.location}</td>
+                                ${selected.map(b => `<td class="p-3">${b.country[currentBwLang]}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.materials}</td>
+                                ${selected.map(b => `<td class="p-3">${b.materials[currentBwLang]}</td>`).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            }
+            document.getElementById('bridgeCompareModal').classList.remove('hidden');
+        }
+
+        function closeBridgeCompare() {
+            document.getElementById('bridgeCompareModal').classList.add('hidden');
+        }
+
+        // ============================================================
+        // 8. TRILINGUAL BRIDGE MASTER QUIZ
+        // ============================================================
+        function openBridgeQuiz() {
+            quizPos = 0;
+            quizPts = 0;
+            renderBridgeQuizStep();
+            document.getElementById('bridgeQuizModal').classList.remove('hidden');
+        }
+
+        function closeBridgeQuiz() {
+            document.getElementById('bridgeQuizModal').classList.add('hidden');
+        }
+
+        function renderBridgeQuizStep() {
+            const body = document.getElementById('bridgeQuizBody');
+            if (quizPos >= bridgeQuizQuestions.length) {
+                const summary = {
+                    uz: `Siz ${bridgeQuizQuestions.length} ta savoldan ${quizPts} tasiga to'g'ri javob berdingiz!`,
+                    ru: `Вы правильно ответили на ${quizPts} из ${bridgeQuizQuestions.length} вопросов!`,
+                    en: `You answered ${quizPts} out of ${bridgeQuizQuestions.length} questions correctly!`
+                }[currentBwLang];
+
+                body.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-500 flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-2xl text-slate-900 dark:text-white">${quizPts} / ${bridgeQuizQuestions.length}</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">${summary}</p>
+                        <button onclick="openBridgeQuiz()" class="px-6 py-2.5 rounded-xl bg-bridge-600 text-white font-bold text-sm">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> ${bwLang[currentBwLang].quizHeroBtn}
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const qItem = bridgeQuizQuestions[quizPos];
+            body.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center text-xs font-mono font-bold text-bridge-600 dark:text-bridge-400">
+                        <span>${quizPos + 1} / ${bridgeQuizQuestions.length}</span>
+                        <span>PTS: ${quizPts}</span>
+                    </div>
+                    <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">
+                        ${qItem.q[currentBwLang]}
+                    </h4>
+                    <div class="space-y-2.5 pt-2">
+                        ${qItem.options[currentBwLang].map((opt, i) => `
+                            <button onclick="submitBridgeQuizAnswer(${i})" class="w-full text-left p-3.5 rounded-xl bg-slate-50 dark:bg-night-800 hover:bg-bridge-600/15 border border-slate-200 dark:border-slate-700 hover:border-bridge-500 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 transition-all">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitBridgeQuizAnswer(idx) {
+            if (idx === bridgeQuizQuestions[quizPos].correct) {
+                quizPts++;
+            }
+            quizPos++;
+            renderBridgeQuizStep();
+        }
+
+        // Backdrop & Escape listeners
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'bridgeDetailModal') closeBridgeModal();
+            if (e.target.id === 'bridgeCompareModal') closeBridgeCompare();
+            if (e.target.id === 'bridgeQuizModal') closeBridgeQuiz();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeBridgeModal();
+                closeBridgeCompare();
+                closeBridgeQuiz();
+            }
+        });
+
+        let bwToastTimer;
+        function showBwToast(msg) {
+            const el = document.getElementById('bwToast');
+            document.getElementById('bwToastMsg').textContent = msg;
+            el.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(bwToastTimer);
+            bwToastTimer = setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 2300);
+        }
+    </script>
+</body>
+</html>
